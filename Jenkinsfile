@@ -13,21 +13,13 @@ pipeline {
             steps {
                 echo 'Running first.py...'
                 bat '''
-                    where py >nul 2>nul && py first.py || (
-                        where python >nul 2>nul && python first.py || (
-                            if exist "%LocalAppData%\\Programs\\Python\\Python313\\python.exe" (
-                                "%LocalAppData%\\Programs\\Python\\Python313\\python.exe" first.py
-                            ) else if exist "%LocalAppData%\\Programs\\Python\\Python312\\python.exe" (
-                                "%LocalAppData%\\Programs\\Python\\Python312\\python.exe" first.py
-                            ) else if exist "C:\\Python313\\python.exe" (
-                                "C:\\Python313\\python.exe" first.py
-                            ) else if exist "C:\\Program Files\\Python313\\python.exe" (
-                                "C:\\Program Files\\Python313\\python.exe" first.py
-                            ) else (
-                                echo Python not found on Jenkins agent & exit /b 1
-                            )
-                        )
+                    @echo off
+                    set "PY=C:\\Users\\User\\AppData\\Local\\Python\\bin\\python.exe"
+                    if not exist "%PY%" (
+                        echo ERROR: %PY% not found
+                        exit /b 1
                     )
+                    "%PY%" first.py
                 '''
             }
         }
